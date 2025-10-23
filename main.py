@@ -19,6 +19,7 @@ from syslog_receiver import SyslogReceiver
 from log_storage import LogStorage
 from nas_uploader import NASUploader
 from scheduler import TaskScheduler
+from __version__ import __version__
 
 
 class LogServer:
@@ -42,7 +43,7 @@ class LogServer:
         
         self.logger = logging.getLogger(__name__)
         self.logger.info("=" * 60)
-        self.logger.info("Log Server Starting...")
+        self.logger.info(f"Log Server v{__version__} Starting...")
         self.logger.info("=" * 60)
         
         # 初始化各模組
