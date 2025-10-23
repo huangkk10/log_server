@@ -1,0 +1,13 @@
+# Log Server required packages
+
+# SMB/CIFS protocol (for NAS connection)
+pysmb==1.2.9.1
+
+# Task scheduler
+schedule==1.2.0
+
+# YAML configuration parser
+pyyaml==6.0.1
+
+# Environment variables management
+python-dotenv==1.0.0

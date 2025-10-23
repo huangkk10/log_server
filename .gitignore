@@ -1,0 +1,20 @@
+# .env
+*.log
+__pycache__/
+venv/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+logs/*.log
+!logs/.gitkeep
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

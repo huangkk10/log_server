@@ -1,0 +1,37 @@
+# Log Server 設定檔
+
+# Syslog 接收設定
+syslog:
+  port: 514
+  bind_address: "0.0.0.0"  # 監聽所有網路介面
+  buffer_size: 65535       # UDP 緩衝區大小
+
+# 本地儲存設定
+storage:
+  local_dir: "./logs"      # 本地 log 儲存目錄
+  retention_days: 7        # 本地保留天數 (備援，即使上傳失敗也保留)
+  max_file_size_mb: 100    # 單一 log 檔案大小上限 (MB)
+
+# NAS 設定
+nas:
+  ip: "10.250.0.1"
+  share_name: "mdt"
+  remote_dir: "Script/chunwei_tset/switch_log/switch_log"  # NAS 上的子目錄 (會自動建立)
+  username: "mdt"
+  password: ""  # 從環境變數讀取，不要直接寫在這裡
+  timeout: 30   # 連線逾時 (秒)
+  
+# 排程設定
+scheduler:
+  upload_interval: "daily"    # 選項: hourly, every_6_hours, daily
+  upload_time: "02:00"        # 每日上傳時間 (24小時制)
+  cleanup_after_upload: true  # 上傳成功後是否刪除本地檔案
+  retry_failed: true          # 是否重試失敗的上傳
+  max_retries: 3              # 最大重試次數
+
+# 日誌設定
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "log_server.log"
+  max_log_size_mb: 10
+  backup_count: 5
