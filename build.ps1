@@ -31,7 +31,23 @@ Write-Host "  OK`n" -ForegroundColor Green
 Write-Host "[3/6] Building..." -ForegroundColor Cyan
 $version = Get-Version
 Write-Host "  Version: $version" -ForegroundColor Yellow
-& .\venv\Scripts\pyinstaller.exe --clean --noconfirm --name log_server --add-data "config;config" --add-data "src;src" --hidden-import yaml --hidden-import dotenv --hidden-import schedule --hidden-import smb --hidden-import pysmb main.py
+& .\venv\Scripts\pyinstaller.exe `
+    --clean `
+    --noconfirm `
+    --name log_server `
+    --add-data "config;config" `
+    --add-data "src;src" `
+    --hidden-import yaml `
+    --hidden-import dotenv `
+    --hidden-import schedule `
+    --hidden-import smb `
+    --hidden-import pysmb `
+    --hidden-import encodings `
+    --hidden-import encodings.utf_8 `
+    --hidden-import encodings.cp1252 `
+    --collect-all encodings `
+    --noupx `
+    main.py
 Write-Host "  OK`n" -ForegroundColor Green
 
 # Create Release
